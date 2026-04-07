@@ -1,6 +1,6 @@
 import os
 import sys
-import requests
+from groq import Groq
 
 SYSTEM_PROMPT = (
     "You are a professional and empathetic front-desk assistant for a medical clinic. "
@@ -21,30 +21,23 @@ def main():
 
     patient_message = sys.argv[1]
 
-    api_key = os.environ.get("OPENROUTER_API_KEY")
+    api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
-        print("Error: OPENROUTER_API_KEY environment variable is not set.")
+        print("Error: GROQ_API_KEY environment variable is not set.")
         sys.exit(1)
 
-    response = requests.post(
-        "https://openrouter.ai/api/v1/chat/completions",
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        json={
-            "model": "google/gemma-3-27b-it:free",
-            "max_tokens": 1024,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": patient_message},
-            ],
-        },
+    client = Groq(api_key=api_key)
+
+    response = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        max_tokens=1024,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": patient_message},
+        ],
     )
 
-    print(response.text)
-    response.raise_for_status()
-    reply = response.json()["choices"][0]["message"]["content"]
+    reply = response.choices[0].message.content
 
     print("\n--- Clinic Assistant Response ---")
     print(reply)
