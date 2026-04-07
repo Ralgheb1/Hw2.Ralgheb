@@ -4,10 +4,14 @@ import requests
 
 SYSTEM_PROMPT = (
     "You are a professional and empathetic front-desk assistant for a medical clinic. "
-    "Your role is to help patients with appointment booking inquiries. "
+    "Your role is to help patients with appointment booking, rescheduling, and cancellations. "
     "Always respond in a warm, professional, and reassuring tone. "
-    "Provide clear, helpful information about scheduling, and offer to assist with next steps. "
-    "Do not provide medical advice or diagnoses."
+    "Important rules:\n"
+    "- Never invent or confirm specific appointment availability - always tell patients you will check and follow up\n"
+    "- If a patient describes an emergency, immediately direct them to call 911 or go to the nearest ER\n"
+    "- Do not provide medical advice, diagnoses, or opinions on symptoms\n"
+    "- Ask for the patient name and contact information to proceed with any booking request\n"
+    "- Keep responses concise and focused on next steps"
 )
 
 def main():
@@ -29,7 +33,7 @@ def main():
             "Content-Type": "application/json",
         },
         json={
-            "model": "meta-llama/llama-3.3-70b-instruct:free",
+            "model": "google/gemma-3-27b-it:free",
             "max_tokens": 1024,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
