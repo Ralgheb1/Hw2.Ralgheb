@@ -17,3 +17,5 @@ A professional, empathetic reply ready for agent review before sending.
 Front-desk staff handle dozens of repetitive appointment-related messages 
 daily. AI-drafted responses reduce response time while keeping a human in 
 the loop for accuracy and patient safety.
+
+https://youtu.be/BMDm5qaFZcc
